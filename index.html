@@ -1,0 +1,424 @@
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Build a Professional Portfolio Website with Laravel</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+     #done, #arrow-back {
+        display: none !important;
+      }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="laravel-portfolio-codelab"
+                  title="Build a Professional Portfolio Website with Laravel"
+                  environment="web"
+                  feedback-link="https://github.com/your-repo">
+    
+      <google-codelab-step label="Overview" duration="3">
+        <p>Welcome to this comprehensive Laravel Portfolio tutorial! In this codelab, you'll learn how to build a stunning, professional portfolio website using Laravel, Bootstrap, and modern web technologies.</p>
+<p>By the end of this tutorial, you'll have a fully functional portfolio website that showcases your skills, projects, and experience in a beautiful, responsive design.</p>
+<p><strong>What you'll learn:</strong></p>
+<ul>
+<li>How to create a Laravel controller for portfolio data</li>
+<li>How to build responsive layouts with Blade templates</li>
+<li>How to integrate Bootstrap for modern styling</li>
+<li>How to create dynamic content sections</li>
+<li>How to implement smooth scrolling and animations</li>
+<li>How to customize and personalize your portfolio</li>
+</ul>
+<p><strong>Prerequisites:</strong></p>
+<ul>
+<li>Basic Laravel knowledge (or complete our Laravel Setup tutorial first)</li>
+<li>HTML/CSS familiarity</li>
+<li>Text editor (VS Code, Sublime Text, etc.)</li>
+</ul>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create the Portfolio Controller" duration="8">
+        <p>Let's start by creating a controller to manage all our portfolio data and logic.</p>
+<h2 is-upgraded>Generate the Controller</h2>
+<p>Create a new controller for your portfolio:</p>
+<p><strong>Generate Portfolio Controller:</strong></p>
+<p>Run this command in your terminal:</p>
+<p><code>php artisan make:controller PortfolioController</code></p>
+<h2 is-upgraded>Edit the Controller</h2>
+<p>Open <code>app/Http/Controllers/PortfolioController.php</code> and replace its contents with:</p>
+<p><strong>Complete PortfolioController.php Code:</strong></p>
+<p>Copy and paste this entire code into your PortfolioController.php file:</p>
+<p><code>&lt;?php</code></p>
+<p><code>namespace App\Http\Controllers;</code></p>
+<p><code>use Illuminate\Http\Request;</code></p>
+<p><code>class PortfolioController extends Controller</code></p>
+<p><code>{</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;public function index()</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;{</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Your portfolio data - you can modify these details</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$portfolio = [</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'name' => 'John Doe',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'title' => 'Full Stack Web Developer',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'email' => 'john.doe@example.com',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'phone' => '+639074562134',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'location' => 'PH, Manila',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'bio' => 'Passionate web developer with 5+ years of experience...',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'profile_image' => 'https://via.placeholder.com/300x300?text=Your+Photo',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'skills' => ['Laravel', 'PHP', 'JavaScript', 'HTML5', 'CSS3'],</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'projects' => [...], // Project data</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'experience' => [...], // Experience data</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'education' => [...], // Education data</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'social_links' => [...] // Social media links</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;];</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return view('portfolio.index', compact('portfolio'));</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;}</code></p>
+<p><code>}</code></p>
+<p><strong>What this controller does:</strong></p>
+<ul>
+<li>Stores all portfolio data in a structured array</li>
+<li>Passes the data to the view using <code>compact()</code></li>
+<li>Makes it easy to update your information in one place</li>
+</ul>
+<p>👁️ This controller will serve as the data source for your entire portfolio website!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create Routes" duration="3">
+        <p>Now let's set up the routes to make our portfolio accessible via URLs.</p>
+<h2 is-upgraded>Add Portfolio Routes</h2>
+<p>Open <code>routes/web.php</code> and add these routes:</p>
+<p><strong>Add Routes:</strong></p>
+<p>Add these routes to your <code>routes/web.php</code> file:</p>
+<p><code>&lt;?php</code></p>
+<p><code>use Illuminate\Support\Facades\Route;</code></p>
+<p><code>use App\Http\Controllers\PortfolioController;</code></p>
+<p><code>// Default Laravel route</code></p>
+<p><code>Route::get('/', function () {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;return view('welcome');</code></p>
+<p><code>});</code></p>
+<p><code>// Portfolio routes</code></p>
+<p><code>Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.home');</code></p>
+<p><code>Route::get('/about', [PortfolioController::class, 'about'])->name('portfolio.about');</code></p>
+<p><code>Route::get('/projects', [PortfolioController::class, 'projects'])->name('portfolio.projects');</code></p>
+<p><code>Route::get('/contact', [PortfolioController::class, 'contact'])->name('portfolio.contact');</code></p>
+<p><strong>Route Explanation:</strong></p>
+<ul>
+<li><code>/portfolio</code> - Main portfolio page</li>
+<li><code>/about</code> - About page</li>
+<li><code>/projects</code> - Projects showcase</li>
+<li><code>/contact</code> - Contact information</li>
+<li><code>->name()</code> - Creates named routes for easy linking</li>
+</ul>
+<p>👁️ These routes will make your portfolio accessible at different URLs!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create the Layout Template" duration="8">
+        <p>Let's create a reusable layout template that will be the foundation for all our portfolio pages.</p>
+<h2 is-upgraded>Create Directory Structure</h2>
+<p>First, create the necessary directories:</p>
+<p><strong>Create Directories:</strong></p>
+<p>Run these commands in your terminal:</p>
+<p><code>mkdir resources/views/portfolio</code></p>
+<p><code>mkdir resources/views/layouts</code></p>
+<h2 is-upgraded>Create the Layout File</h2>
+<p>Create <code>resources/views/layouts/portfolio.blade.php</code>:</p>
+<p><strong>Create Layout Template:</strong></p>
+<p>Create <code>resources/views/layouts/portfolio.blade.php</code> and copy this HTML code:</p>
+<p><code>&lt;!DOCTYPE html&gt;</code></p>
+<p><code>&lt;html lang="en"&gt;</code></p>
+<p><code>&lt;head&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta charset="UTF-8"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;@yield('title', 'Portfolio - Web Developer')&lt;/title&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Bootstrap CSS --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Font Awesome --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"&gt;</code></p>
+<p><code>&lt;/head&gt;</code></p>
+<p><code>&lt;body&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Navigation --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;nav class="navbar navbar-expand-lg navbar-dark fixed-top"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="container"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;a class="navbar-brand" href="{{ route('portfolio.home') }}"&gt;Portfolio&lt;/a&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Navigation items --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/nav&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Main Content --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;@yield('content')</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Footer --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;footer&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="container"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;&copy; {{ date('Y') }} Portfolio. Built with Laravel {{ app()->version() }}&lt;/p&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/footer&gt;</code></p>
+<p><code>&lt;/body&gt;</code></p>
+<p><code>&lt;/html&gt;</code></p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Responsive Bootstrap navigation</li>
+<li>Font Awesome icons</li>
+<li>Dynamic title using <code>@yield</code></li>
+<li>Content section using <code>@yield('content')</code></li>
+<li>Dynamic footer with current year and Laravel version</li>
+</ul>
+<p>👁️ This layout will be the foundation for all your portfolio pages!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Create the Main Portfolio Page" duration="10">
+        <p>Now let's create the main portfolio page that will showcase all your information.</p>
+<h2 is-upgraded>Create the Portfolio Index Page</h2>
+<p>Create <code>resources/views/portfolio/index.blade.php</code>:</p>
+<p><strong>Create Main Portfolio Page:</strong></p>
+<p>Create <code>resources/views/portfolio/index.blade.php</code> and copy this HTML code:</p>
+<p><code>@extends('layouts.portfolio')</code></p>
+<p><code>@section('title', $portfolio['name'] . ' - Portfolio')</code></p>
+<p><code>@section('content')</code></p>
+<p><code>&lt;!-- Hero Section --&gt;</code></p>
+<p><code>&lt;section class="hero-section"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="container"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;img src="{{ $portfolio['profile_image'] }}" alt="{{ $portfolio['name'] }}" class="profile-img"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1 class="display-4 mb-3"&gt;{{ $portfolio['name'] }}&lt;/h1&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h3 class="mb-4"&gt;{{ $portfolio['title'] }}&lt;/h3&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p class="lead mb-4"&gt;{{ $portfolio['bio'] }}&lt;/p&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</code></p>
+<p><code>&lt;/section&gt;</code></p>
+<p><code>&lt;!-- About Section --&gt;</code></p>
+<p><code>&lt;section id="about" class="section"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="container"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2 class="section-title"&gt;About Me&lt;/h2&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- About content --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</code></p>
+<p><code>&lt;/section&gt;</code></p>
+<p><code>&lt;!-- Projects Section --&gt;</code></p>
+<p><code>&lt;section id="projects" class="section bg-light"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="container"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2 class="section-title"&gt;My Projects&lt;/h2&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Projects content --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</code></p>
+<p><code>&lt;/section&gt;</code></p>
+<p><code>&lt;!-- Contact Section --&gt;</code></p>
+<p><code>&lt;section id="contact" class="section"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="container"&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2 class="section-title"&gt;Get In Touch&lt;/h2&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- Contact content --&gt;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;</code></p>
+<p><code>&lt;/section&gt;</code></p>
+<p><code>@endsection</code></p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Extends the layout template using <code>@extends</code></li>
+<li>Sets dynamic page title using <code>@section('title')</code></li>
+<li>Hero section with profile image and bio</li>
+<li>About, Projects, and Contact sections</li>
+<li>Uses Blade syntax to display dynamic data</li>
+</ul>
+<p>👁️ This creates the main structure of your portfolio website!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Add Custom Styling" duration="5">
+        <p>Let's add beautiful custom CSS to make your portfolio look professional and modern.</p>
+<h2 is-upgraded>Create Custom CSS File</h2>
+<p>Create <code>public/css/portfolio.css</code>:</p>
+<p><strong>Create CSS File:</strong></p>
+<p>Create <code>public/css/portfolio.css</code> and copy this CSS code:</p>
+<p><code>:root {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;--primary-color: #2c3e50;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;--secondary-color: #3498db;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;--accent-color: #e74c3c;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;--text-light: #ecf0f1;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;--bg-dark: #34495e;</code></p>
+<p><code>}</code></p>
+<p><code>.hero-section {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;color: white;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;padding: 100px 0;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;text-align: center;</code></p>
+<p><code>}</code></p>
+<p><code>.profile-img {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;width: 200px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;height: 200px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;border-radius: 50%;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;border: 5px solid white;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin-bottom: 30px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;object-fit: cover;</code></p>
+<p><code>}</code></p>
+<p><code>.section {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;padding: 80px 0;</code></p>
+<p><code>}</code></p>
+<p><code>.section-title {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;text-align: center;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin-bottom: 50px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;color: var(--primary-color);</code></p>
+<p><code>}</code></p>
+<p><code>.skill-tag {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;background-color: var(--secondary-color);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;color: white;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;padding: 8px 15px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;border-radius: 20px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin: 5px;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;display: inline-block;</code></p>
+<p><code>}</code></p>
+<p><code>.project-card {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;transition: transform 0.3s ease;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;border: none;</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;box-shadow: 0 4px 6px rgba(0,0,0,0.1);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;margin-bottom: 30px;</code></p>
+<p><code>}</code></p>
+<p><code>.project-card:hover {</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;transform: translateY(-5px);</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;box-shadow: 0 8px 15px rgba(0,0,0,0.2);</code></p>
+<p><code>}</code></p>
+<h2 is-upgraded>Link CSS to Layout</h2>
+<p>Add this line to your layout file after the Bootstrap CSS link:</p>
+<p><code>&lt;link rel="stylesheet" href="{{ asset('css/portfolio.css') }}"&gt;</code></p>
+<p><strong>CSS Features:</strong></p>
+<ul>
+<li>CSS custom properties for consistent colors</li>
+<li>Gradient hero section background</li>
+<li>Circular profile image with border</li>
+<li>Hover effects on project cards</li>
+<li>Responsive design principles</li>
+</ul>
+<p>👁️ This CSS will make your portfolio look professional and modern!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Test Your Portfolio" duration="3">
+        <p>Now let's test your portfolio to make sure everything is working correctly.</p>
+<h2 is-upgraded>Start the Development Server</h2>
+<p>Make sure your Laravel development server is running:</p>
+<p><strong>Start Server:</strong></p>
+<p>Run this command in your terminal:</p>
+<p><code>php artisan serve</code></p>
+<h2 is-upgraded>Visit Your Portfolio</h2>
+<p>Open your browser and visit:</p>
+<p><strong>Portfolio URLs:</strong></p>
+<p>Visit these URLs to see your portfolio:</p>
+<p><code>http://localhost:8000/portfolio</code></p>
+<p><code>http://localhost:8000/about</code></p>
+<p><code>http://localhost:8000/projects</code></p>
+<p><code>http://localhost:8000/contact</code></p>
+<h2 is-upgraded>What You Should See</h2>
+<ul>
+<li>Professional-looking portfolio homepage</li>
+<li>Responsive navigation menu</li>
+<li>Hero section with your information</li>
+<li>About, Projects, and Contact sections</li>
+<li>Modern styling with Bootstrap and custom CSS</li>
+</ul>
+<p>👁️ Your portfolio should now be live and accessible!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Customize Your Portfolio" duration="8">
+        <p>Now let's personalize your portfolio with your actual information and projects.</p>
+<h2 is-upgraded>Update Personal Information</h2>
+<p>Edit the <code>PortfolioController.php</code> file and update these sections:</p>
+<p><strong>Personal Information:</strong></p>
+<p>Update these fields in your controller:</p>
+<p><code>'name' => 'Your Full Name',</code></p>
+<p><code>'title' => 'Your Job Title',</code></p>
+<p><code>'email' => 'your.email@example.com',</code></p>
+<p><code>'phone' => 'Your Phone Number',</code></p>
+<p><code>'location' => 'Your City, Country',</code></p>
+<p><code>'bio' => 'Write your bio here...',</code></p>
+<h2 is-upgraded>Add Your Profile Photo</h2>
+<p>Create an images folder and add your photo:</p>
+<p><strong>Add Profile Photo:</strong></p>
+<p>Create <code>public/images/</code> directory and add your photo:</p>
+<p><code>mkdir public/images</code></p>
+<p>Then update the controller:</p>
+<p><code>'profile_image' => '/images/your-photo.jpg',</code></p>
+<h2 is-upgraded>Customize Projects</h2>
+<p>Replace the sample projects with your actual projects:</p>
+<p><strong>Update Projects:</strong></p>
+<p>Replace the projects array with your real projects:</p>
+<p><code>'projects' => [</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;[</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'title' => 'Your Project Name',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'description' => 'Description of what this project does',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'image' => '/images/project1.jpg',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'technologies' => ['Laravel', 'Vue.js', 'MySQL'],</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'demo_url' => 'https://your-project-demo.com',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'github_url' => 'https://github.com/yourusername/project'</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;],</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;// Add more projects...</code></p>
+<p><code>],</code></p>
+<h2 is-upgraded>Update Skills and Experience</h2>
+<p>Customize your skills and work experience:</p>
+<p><strong>Update Skills:</strong></p>
+<p><code>'skills' => ['Laravel', 'PHP', 'JavaScript', 'Your Skills Here'],</code></p>
+<p><strong>Update Experience:</strong></p>
+<p><code>'experience' => [</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;[</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'position' => 'Your Job Title',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'company' => 'Your Company',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'period' => '2020 - Present',</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'description' => 'Your job description...'</code></p>
+<p><code>&nbsp;&nbsp;&nbsp;&nbsp;],</code></p>
+<p><code>],</code></p>
+<p>👁️ Your portfolio is now personalized with your actual information!</p>
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Congratulations!" duration="2">
+        <h2 is-upgraded>What You've Accomplished</h2>
+<p>Congratulations! You've successfully built a professional portfolio website with Laravel! Here's what you've created:</p>
+<ul>
+<li>✅ A fully functional Laravel portfolio application</li>
+<li>✅ Responsive design that works on all devices</li>
+<li>✅ Professional styling with Bootstrap and custom CSS</li>
+<li>✅ Dynamic content management through controllers</li>
+<li>✅ Multiple pages (Home, About, Projects, Contact)</li>
+<li>✅ Easy customization through data arrays</li>
+</ul>
+<h2 is-upgraded>Key Skills Learned</h2>
+<ul>
+<li><strong>Laravel Controllers:</strong> Managing application logic and data</li>
+<li><strong>Blade Templates:</strong> Creating reusable layouts and views</li>
+<li><strong>Bootstrap Integration:</strong> Building responsive interfaces</li>
+<li><strong>Custom CSS:</strong> Styling and theming your application</li>
+<li><strong>Route Management:</strong> Organizing application URLs</li>
+<li><strong>Data Management:</strong> Structuring and passing data to views</li>
+</ul>
+<h2 is-upgraded>Next Steps</h2>
+<p>Now that you have a working portfolio, consider adding:</p>
+<ul>
+<li>Contact form with email functionality</li>
+<li>Blog section for articles</li>
+<li>Admin panel for easy content management</li>
+<li>Database integration for dynamic content</li>
+<li>API endpoints for mobile apps</li>
+<li>Deployment to production servers</li>
+</ul>
+<p>👁️ You now have a professional portfolio website that showcases your skills and projects!</p>
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

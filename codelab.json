@@ -1,0 +1,33 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-01-27T12:00:00+00:00",
+  "id": "laravel-portfolio-codelab",
+  "duration": 45,
+  "title": "Build a Professional Portfolio Website with Laravel",
+  "summary": "Learn how to create a stunning, responsive portfolio website using Laravel, Bootstrap, and modern web technologies",
+  "source": "laravel-portfolio.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "codelab",
+    "php",
+    "laravel",
+    "web-development",
+    "portfolio"
+  ],
+  "tags": [
+    "web",
+    "php",
+    "laravel",
+    "bootstrap",
+    "portfolio",
+    "frontend"
+  ],
+  "feedback": "https://github.com/your-repo",
+  "url": "laravel-portfolio-codelab"
+}
